@@ -1,6 +1,8 @@
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { applicationEmail, checkApplication } from "../lib/application.ts";
+import { bend, drawPath, readPath } from "../lib/flex.ts";
 import { dayOptions, goals, sampleWeek, toDays } from "../lib/week.ts";
 
 const good = {
@@ -43,4 +45,13 @@ test("every sample week has seven days and the right number of lifting days", ()
     }
   assert.equal(toDays("7"), null);
   assert.equal(toDays("5"), 5);
+});
+
+test("the flex lifts both biceps and leaves the head and resting pose alone", () => {
+  const near = ([x, y]: number[], [a, b]: number[]) => Math.hypot(x - a, y - b) < 0.01;
+  for (const [x, y] of [[345, 395], [1227, 425], [420, 170], [700, 960]]) assert.ok(near(bend(x, y, 0, 80), [x, y]));
+  for (const [x, y] of [[345, 395], [1227, 425]]) assert.ok(bend(x, y, 1, 80)[1] < y - 60);
+  for (const [x, y] of [[570, 200], [940, 200], [800, 103]]) assert.ok(near(bend(x, y, 1.14, 92), [x, y]));
+  const art = readFileSync("public/brand/figure.svg", "utf8");
+  for (const [, d] of art.matchAll(/ d="([^"]*)"/g)) assert.doesNotMatch(drawPath(readPath(d), 1, 92), /NaN/);
 });

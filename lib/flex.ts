@@ -36,10 +36,10 @@ export function bend(x: number, y: number, flex: number, pump: number): [number,
 
   // Biceps: swells up and out like a ball on the squeeze, flatter when the arm opens.
   const along = (x - arm.peak) * arm.side;
-  const biceps = bell(along, along < 0 ? 50 : 56) * (1 - forearm) * ramp(130, -10, down);
+  const biceps = bell(along, along < 0 ? 46 : 62) * (1 - forearm) * ramp(130, -10, down);
   const swell = biceps * (squeeze * pump + Math.min(0, flex) * 22);
   ny -= swell;
-  nx += swell * arm.side * Math.max(-0.5, Math.min(0.5, along / 75));
+  nx += swell * arm.side * 0.2 * Math.tanh(along / 45);
 
   // Triceps drop, shoulders rise, lats flare, waist pulls in.
   const reach = Math.abs(x - CENTRE);
@@ -70,6 +70,24 @@ export function readPath(d: string): Shape {
     }
   }
   return out;
+}
+
+/**
+ * The top edge of each biceps, taken from the white shape. Stretching thins the outline
+ * there, so the page draws this edge again with a line that thickens on the squeeze.
+ */
+export function bicepsEdges(white: Shape): Shape[] {
+  return arms.map((arm) => {
+    let best: number[] = [], run: number[] = [];
+    for (let i = 0; i < white.d.length; i++) {
+      const x = white.xy[i * 2], y = white.xy[i * 2 + 1];
+      const inward = (x - arm.crease[0]) * arm.side, down = y - arm.crease[1];
+      if (inward > -6 && inward < 185 && down > -60 && down < 50) run.push(x, y);
+      else run = [];
+      if (run.length > best.length) best = run;
+    }
+    return { d: best.filter((_, i) => i % 2 === 0).map((_, i) => (i ? "L" : "M")), xy: best };
+  });
 }
 
 export function drawPath(shape: Shape, flex: number, pump: number): string {
