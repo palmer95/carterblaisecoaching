@@ -36,7 +36,7 @@ export function bend(x: number, y: number, flex: number, pump: number): [number,
 
   // Biceps: swells up and out like a ball on the squeeze, flatter when the arm opens.
   const along = (x - arm.peak) * arm.side;
-  const biceps = bell(along, along < 0 ? 46 : 62) * (1 - forearm) * ramp(130, -10, down);
+  const biceps = bell(along, along < 0 ? 46 : 62) * (1 - forearm) * ramp(130, -10, down) * ramp(-125, -70, down);
   const swell = biceps * (squeeze * pump + Math.min(0, flex) * 22);
   ny -= swell;
   nx += swell * arm.side * 0.2 * Math.tanh(along / 45);
@@ -44,7 +44,7 @@ export function bend(x: number, y: number, flex: number, pump: number): [number,
   // Triceps drop, shoulders rise, lats flare, waist pulls in.
   const reach = Math.abs(x - CENTRE);
   ny += squeeze * 16 * bell(reach - 480, 90) * ramp(560, 660, y) * (1 - ramp(690, 740, y));
-  ny -= squeeze * 20 * bell(reach - 260, 80) * ramp(600, 470, y);
+  ny -= squeeze * 20 * bell(reach - 260, 80) * ramp(390, 440, y) * ramp(600, 470, y);
   nx += squeeze * (x - CENTRE) * (0.07 * bell(y - 740, 75) * ramp(440, 340, reach) - 0.05 * ramp(860, 1000, y));
   return [nx, ny];
 }
