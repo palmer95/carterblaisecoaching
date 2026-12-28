@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import { FinalCall, Footer, ResultsWall } from "@/components/sections";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Results", description: "Real clients, real timeframes, shown with permission." };
+export const metadata = pageMeta("/results");
 
 export default function Results() {
   return (

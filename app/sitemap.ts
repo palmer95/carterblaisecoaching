@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { brand } from "@/content/site";
+import { canonical, listed } from "@/lib/seo";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/coaching", "/results", "/about", "/apply"].map((p) => ({ url: brand.url + p }));
+  return listed.map((path) => ({ url: canonical(path) }));
 }

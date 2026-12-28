@@ -6,13 +6,12 @@ import { brand, isLive } from "@/content/site";
 import "./globals.css";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font", display: "swap" });
-const description = "1:1 training and nutrition coaching from competitive bodybuilder Carter Blaise. Built for the stage. Coached for you.";
+// Images load from wherever the site is hosted, so link previews work before the domain is connected.
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
 
+// Shared defaults only. Each page sets its own title, description and address with pageMeta().
 export const metadata: Metadata = {
-  metadataBase: new URL(brand.url),
-  title: { default: `${brand.name} | 1:1 online coaching`, template: `%s | ${brand.name}` },
-  description,
-  openGraph: { type: "website", siteName: brand.name, description, images: [{ url: "/brand/share.png", width: 1200, height: 630, alt: brand.name }] },
+  metadataBase: new URL(host ? `https://${host}` : brand.url),
   twitter: { card: "summary_large_image" },
   robots: isLive ? undefined : { index: false, follow: false },
 };

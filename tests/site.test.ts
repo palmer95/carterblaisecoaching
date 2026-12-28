@@ -1,8 +1,9 @@
-import { readFileSync } from "node:fs";
+import { globSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { applicationEmail, checkApplication } from "../lib/application.ts";
 import { bend, drawPath, readPath } from "../lib/flex.ts";
+import { canonical, listed, pages } from "../lib/seo.ts";
 import { dayOptions, goals, sampleWeek, toDays } from "../lib/week.ts";
 
 const good = {
@@ -54,4 +55,14 @@ test("the flex lifts both biceps and leaves the head and resting pose alone", ()
   for (const [x, y] of [[570, 200], [940, 200], [800, 103]]) assert.ok(near(bend(x, y, 1.14, 92), [x, y]));
   const art = readFileSync("public/brand/figure.svg", "utf8");
   for (const [, d] of art.matchAll(/ d="([^"]*)"/g)) assert.doesNotMatch(drawPath(readPath(d), 1, 92), /NaN/);
+});
+
+test("every page is in the search list, with its own title and description", () => {
+  const routes = globSync("app/**/page.tsx").map((f) => f.replace(/^app/, "").replace(/\/page\.tsx$/, "") || "/");
+  assert.deepEqual(routes.sort(), Object.keys(pages).sort());
+  const all = Object.values(pages);
+  assert.equal(new Set(all.map((p) => p.title)).size, all.length);
+  assert.equal(new Set(all.map((p) => p.description)).size, all.length);
+  for (const p of all) assert.ok(p.description.length <= 160 && !p.description.includes("\u2014"), p.description);
+  assert.ok(!listed.includes("/links") && canonical("/about").endsWith(".com/about"));
 });

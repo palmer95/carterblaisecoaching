@@ -5,10 +5,10 @@ Coaching website for Carter Blaise, a competitive bodybuilder and online coach. 
 | | |
 | --- | --- |
 | Brand | Carter Blaise Coaching (CBC) |
-| Planned domain | carterblaisecoaching.com (showed as unregistered on 21 December 2026, not bought yet) |
+| Planned domain | carterblaisecoaching.com (Carter owns it, not connected yet) |
 | Instagram | [@carterblaiselifts](https://www.instagram.com/carterblaiselifts), about 1,500 followers |
 
-**Status (23 December 2026): first full draft of the site, in Miami Vice.** Not deployed. Gaps that only Carter can fill show a dashed "Draft" note.
+**Status (24 December 2026): full draft, in Miami Vice,** at https://carter-blaise-site.vercel.app and hidden from search. Pushing to `main` updates it. Gaps that only Carter can fill show a dashed "Draft" note.
 
 ## Run it
 
@@ -21,11 +21,13 @@ npm run dev        # http://localhost:3000
 | --- | --- |
 | `npm run todo` | Lists everything still needed from Carter |
 | `npm run check` | Types, tests and production build |
+| `npm run seo -- <address>` | Checks what search engines see on a running site, without JavaScript |
 
 ## Change it
 
 - **Words, prices, FAQ, results:** `content/site.ts`. Leave unknowns as `null`.
 - **Logo:** the figure is `public/brand/figure.svg`. The CBC letters are `Letters` in `components/ui.tsx`. Icons are in `app/`. The site uses the second logo, redrawn on 22 December (`assets/brand-v2`).
+- **New page:** add it to `lib/seo.ts`. That sets its title, description, address, link preview and sitemap entry. Structured data for services goes there too.
 - **Colours:** top of `app/globals.css`.
 
 ## Go live
@@ -33,7 +35,9 @@ npm run dev        # http://localhost:3000
 1. Finish `npm run todo`. The build refuses to go live while anything is open.
 2. Create a Resend account, verify the domain, and set the three email values in `.env.example`.
 3. Set `NEXT_PUBLIC_SITE_LIVE=true`. This hides draft notes and lets Google in.
-4. Add rate limiting for the application form at the host. It has a bot trap but no rate limit yet.
+4. Connect the domain in Vercel. Make `carterblaisecoaching.com` the main one and have `www` redirect to it. If the domain ever changes, edit `url` in `content/site.ts`.
+5. Run `npm run seo -- https://carterblaisecoaching.com`. Then add the site to Google Search Console and submit `/sitemap.xml`.
+6. Add rate limiting for the application form at the host. It has a bot trap but no rate limit yet.
 
 Stripe is not connected. Carter sends payment links by hand until Phase 4.
 

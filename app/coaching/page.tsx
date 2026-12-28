@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
 import { Barbell } from "@/components/barbell";
+import { JsonLd } from "@/components/json-ld";
 import { Faq, FinalCall, Footer, Offers } from "@/components/sections";
+import { coachingData, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Coaching", description: "1:1 Coaching and Contest Prep with Carter Blaise. See what is included and apply." };
+export const metadata = pageMeta("/coaching");
 
 export default function Coaching() {
   return (
     <>
+      <JsonLd data={coachingData} />
       <section className="page-head">
         <div className="wrap">
           <h1>One coach. One plan. Yours.</h1>

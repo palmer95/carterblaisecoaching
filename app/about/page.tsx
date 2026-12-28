@@ -1,13 +1,15 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/components/json-ld";
 import { FinalCall, Footer, Portrait } from "@/components/sections";
 import { Draft } from "@/components/ui";
 import { about, brand } from "@/content/site";
+import { aboutData, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "About Carter", description: "Carter Blaise is a competitive bodybuilder and online coach." };
+export const metadata = pageMeta("/about");
 
 export default function About() {
   return (
     <>
+      <JsonLd data={aboutData} />
       <section className="page-head">
         <div className="wrap">
           <h1>Carter Blaise</h1>

@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import { ApplyForm } from "@/components/apply-form";
 import { offers } from "@/content/site";
 import { isGoal, toDays } from "@/lib/week";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Apply", description: "Seven quick steps. No payment and no commitment." };
+export const metadata = pageMeta("/apply");
 
 export default async function Apply({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const q = await searchParams;

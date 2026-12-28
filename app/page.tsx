@@ -1,15 +1,20 @@
 import Link from "next/link";
 import { Barbell } from "@/components/barbell";
 import { HeroStage } from "@/components/hero";
+import { JsonLd } from "@/components/json-ld";
 import { Included } from "@/components/included";
 import { Faq, FinalCall, Footer, Offers, Portrait, ResultsWall } from "@/components/sections";
 import { ApplyLink } from "@/components/ui";
 import { WeekBuilder } from "@/components/week";
 import { brand } from "@/content/site";
+import { homeData, pageMeta } from "@/lib/seo";
+
+export const metadata = pageMeta("/");
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={homeData} />
       <section className="hero">
         <HeroStage />
         <div className="hero-copy">

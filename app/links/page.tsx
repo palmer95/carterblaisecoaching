@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroStage } from "@/components/hero";
 import { brand } from "@/content/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Links" };
+export const metadata = pageMeta("/links");
 
 export default function Links() {
   return (

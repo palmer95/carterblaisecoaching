@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import { ApplyLink } from "@/components/ui";
+import { brand } from "@/content/site";
+
+export const metadata: Metadata = { title: `Page not found | ${brand.name}` };
+
 export default function NotFound() {
   return (
     <section className="page-head">
