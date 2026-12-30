@@ -35,19 +35,9 @@ Supporting line: "1:1 training and nutrition coaching from a competitive bodybui
 
 ## Offers
 
-Keep it to two at launch. Prices are for Carter to set. For comparison, the reference site charges $139 to $199 a month.
+Set by Carter on 29 December 2026: All-Inclusive, Workout Program Only, Meal Plan Only and In-Person Training Session. Prices and details live in `content/site.ts`.
 
-| | 1:1 Coaching | Contest Prep |
-| --- | --- | --- |
-| For | Lifters building muscle or getting lean | People stepping on stage |
-| Includes | Custom training, nutrition targets, weekly check-in, direct messages | Everything in 1:1, plus prep timeline, posing review, peak week and show-day support |
-| Commitment | Monthly, with a lower rate for 3 or 6 months | Length of the prep |
-| Price | Shown on the site | "From" price, confirmed after applying |
-| Next step | Apply | Apply |
-
-Show prices. It filters out people who cannot afford it and saves Carter time in his messages.
-
-Later: a one-off training program with instant checkout, for followers who are not ready for 1:1.
+Every package goes through the application for now. The one-time plans could move to instant checkout once Stripe is connected.
 
 ## Proof, strongest first
 

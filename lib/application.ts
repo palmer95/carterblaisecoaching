@@ -1,3 +1,5 @@
+import { offers } from "../content/site.ts";
+
 export type Question = {
   id: "goal" | "days" | "experience" | "blocker" | "offer" | "start";
   title: string;
@@ -40,8 +42,7 @@ export const questions: Question[] = [
     id: "offer",
     title: "Which one sounds like you?",
     options: [
-      { value: "coaching", label: "1:1 Coaching" },
-      { value: "prep", label: "Contest Prep" },
+      ...offers.map((o) => ({ value: o.id, label: o.name })),
       { value: "unsure", label: "Not sure yet" },
     ],
   },

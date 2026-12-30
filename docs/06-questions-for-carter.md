@@ -5,7 +5,8 @@ Ready to paste into a message. Notes in italics are for us.
 ## The short list: what we need first
 
 1. Is @carterblaiselifts a Business or Creator account, or a personal one?
-2. What do you offer today, and what do you charge?
+2. ~~What do you offer today, and what do you charge?~~ _(Answered 29 December 2026, now in `content/site.ts`.)_
+   - The workout program runs 4 to 6 months, but its assistance lasts 3. Is that right?
 3. How many clients do you have now, and how many could you handle?
 4. Do you want to approve people before they pay, or let anyone sign up? _(We recommend approving.)_
 5. Do you use a coaching app? Which one?

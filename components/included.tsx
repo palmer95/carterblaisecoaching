@@ -58,10 +58,10 @@ function Chat() {
 }
 
 const items = [
-  { c: "pink", t: "Training that fits you", d: "Your lifts, your sets, your week. Written for your body and your gym, and rewritten as you grow.", art: <Train /> },
-  { c: "teal", t: "Food you will actually eat", d: "Clear targets built around meals you like. No banned foods and no sad chicken in a tub.", art: <Eat /> },
-  { c: "blue", t: "A check-in every week", d: "Numbers, photos and how you feel. Carter looks at all of it and changes the plan when it needs changing.", art: <Check /> },
-  { c: "white", t: "Carter in your corner", d: "Real questions go to a real coach. Message him when you are stuck, sore or ready for more.", art: <Chat /> },
+  { c: "pink", t: "Training that fits you", d: "Your lifts, your sets, your week. Written for your body, your goal and your gym.", art: <Train /> },
+  { c: "teal", t: "Food you will actually eat", d: "Specific foods picked for your needs and taste, with the macros worked out. No sad chicken in a tub.", art: <Eat /> },
+  { c: "blue", t: "A check-in every week", d: "Every week on All-Inclusive, Carter looks at how it is going and changes the plan when it needs changing.", art: <Check /> },
+  { c: "white", t: "Carter in your corner", d: "All-Inclusive comes with daily access by text or call. Reach him when you are stuck, sore or ready for more.", art: <Chat /> },
 ];
 
 export function Included() {

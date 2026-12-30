@@ -17,46 +17,71 @@ export const brand = {
 };
 
 export type Offer = {
-  id: "coaching" | "prep";
+  id: "all-in" | "workout" | "meal" | "session";
   name: string;
   pitch: string;
-  /** For example "$200 a month". */
-  price: string | null;
-  commitment: string | null;
+  /** Every way to pay. The first one is the headline price. */
+  prices: { usd: number; label: string; term: string }[];
   includes: string[];
+  /** Limits the buyer should know before they apply. */
+  note?: string;
+  button: string;
 };
 
+/** Packages and prices from Carter, 29 December 2026. The first one is featured. */
 export const offers: Offer[] = [
   {
-    id: "coaching",
-    name: "1:1 Coaching",
-    pitch: "For lifters who train hard and want it to show.",
-    price: null,
-    commitment: null,
-    includes: [
-      "Training written for you",
-      "Nutrition targets that fit your life",
-      "A weekly check-in",
-      "Direct messages with Carter",
+    id: "all-in",
+    name: "All-Inclusive",
+    pitch: "Food, training and Carter in your corner every day.",
+    prices: [
+      { usd: 600, label: "$600", term: "for 3 months" },
+      { usd: 300, label: "$300", term: "for month 1, then $175 a month" },
     ],
+    includes: [
+      "Custom meal plan",
+      "Custom workout plan",
+      "Weekly check-ins, with adjustments when you need them",
+      "Weekly form review of the workout videos you send",
+      "Daily access to Carter by text or call",
+      "Bloodwork interpretation and assistance",
+      "Cooking and meal prep help, including macro-friendly treats",
+      "1 free in-person training session if you are local in Arizona",
+    ],
+    button: "Apply for All-Inclusive",
   },
   {
-    id: "prep",
-    name: "Contest Prep",
-    pitch: "For anyone with a show date, or the nerve to pick one.",
-    price: null,
-    commitment: null,
+    id: "workout",
+    name: "Workout Program Only",
+    pitch: "A full program for bodybuilding, body recomposition, strength or your sport.",
+    prices: [{ usd: 150, label: "$150", term: "one-time payment" }],
+    includes: ["A full 4 to 6 month workout program", "Form review and correction on the videos you send"],
+    note: "Includes 3 months of assistance.",
+    button: "Get a program",
+  },
+  {
+    id: "meal",
+    name: "Meal Plan Only",
+    pitch: "Food picked for your needs and your taste.",
+    prices: [{ usd: 99, label: "$99", term: "one-time payment" }],
+    includes: ["Specific foods chosen for you", "Macros worked out"],
+    note: "Does not include ongoing coaching, or changes later as your bodyweight shifts. All-Inclusive covers those.",
+    button: "Get a meal plan",
+  },
+  {
+    id: "session",
+    name: "In-Person Training Session",
+    pitch: "Train with Carter at the gym of your choice, around Phoenix.",
+    prices: [{ usd: 75, label: "$75", term: "for up to 90 minutes" }],
     includes: [
-      "Everything in 1:1 Coaching",
-      "A timeline from today to show day",
-      "Posing review",
-      "Peak week and show-day support",
+      "Within 25 minutes of Phoenix",
+      "Optional photos and videos of your session, shot on a Sony 4K mirrorless camera",
+      "Your photos and videos sent within 24 hours, yours to keep",
     ],
+    note: "Farther out, you cover Carter's travel. At gyms other than EōS, Absolute Recomp and Crunch Fitness, you also cover his entry fee if there is one.",
+    button: "Request a session",
   },
 ];
-
-/** Has Carter confirmed what each offer includes? */
-export const offersConfirmed = false;
 
 export const about = {
   /** Written by Carter, or written with Carter. One string per paragraph. */
@@ -85,15 +110,23 @@ export const typicalResult = null as string | null;
 export const faq: { q: string; a: string | null }[] = [
   {
     q: "Do I have to compete?",
-    a: "No. Contest Prep is for the stage. 1:1 Coaching is for getting bigger, leaner or stronger with no show date in sight.",
+    a: "No. Programs cover bodybuilding, body recomposition, strength and sport-specific training, so you never have to step on a stage.",
   },
   {
     q: "Why do I have to apply?",
-    a: "Because 1:1 only works if it is a good match. Your answers show Carter where you are and whether he is the right coach for you. Applying costs nothing.",
+    a: "Because coaching only works if it is a good match. Your answers show Carter where you are and whether he is the right coach for you. Applying costs nothing.",
   },
   {
     q: "What happens after I apply?",
     a: "Carter reads it himself and replies. If it is a fit, you get a link to pay and a start date. You pay nothing before that.",
+  },
+  {
+    q: "Will my plan change as I do?",
+    a: "On All-Inclusive, yes. Carter checks in every week and adjusts when you need it. Meal Plan Only is a one-time plan with no later changes. Workout Program Only comes with 3 months of assistance.",
+  },
+  {
+    q: "Where are the in-person sessions?",
+    a: "At the gym of your choice within 25 minutes of Phoenix, Arizona. Carter can travel farther if you cover the trip.",
   },
   { q: "How soon will I hear back?", a: null },
   { q: "Do I need a full gym?", a: null },
@@ -109,11 +142,6 @@ export const legal = {
 
 const list: [boolean, string][] = [
   [brand.email === null, "Contact email address"],
-  ...offers.flatMap((o): [boolean, string][] => [
-    [o.price === null, `${o.name}: price`],
-    [o.commitment === null, `${o.name}: commitment and billing terms`],
-  ]),
-  [!offersConfirmed, "What each offer includes"],
   [about.story === null, "Carter's story"],
   [about.shows.length === 0, "Competition record"],
   [about.certifications === null, "Certifications (use an empty list if none)"],

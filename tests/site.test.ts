@@ -8,7 +8,7 @@ import { dayOptions, goals, sampleWeek, toDays } from "../lib/week.ts";
 
 const good = {
   goal: "lean", days: "4", experience: "1-3", blocker: "I stall every spring.",
-  offer: "coaching", start: "now", name: "Test Person", email: "test@example.com",
+  offer: "all-in", start: "now", name: "Test Person", email: "test@example.com",
   instagram: "@test.person", adult: true,
 };
 

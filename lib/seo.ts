@@ -9,12 +9,12 @@ import { about, brand, offers } from "../content/site.ts";
 type Page = { title: string; description: string; unlisted?: true };
 export const pages = {
   "/": {
-    title: `${brand.name} | 1:1 online coaching`,
-    description: "1:1 training and nutrition coaching from competitive bodybuilder Carter Blaise. Built for the stage. Coached for you.",
+    title: `${brand.name} | Online coaching and Phoenix training`,
+    description: "1:1 training and nutrition coaching from competitive bodybuilder Carter Blaise. Online, or in person around Phoenix, Arizona.",
   },
   "/coaching": {
-    title: "1:1 Coaching and Contest Prep",
-    description: "Two ways to train with Carter Blaise: 1:1 online coaching to build muscle or get lean, and contest prep for the stage.",
+    title: "Coaching Packages and Prices",
+    description: "All-Inclusive coaching, workout programs, meal plans and in-person training around Phoenix with Carter Blaise. See what is included and what it costs.",
   },
   "/results": {
     title: "Client Results",
@@ -26,7 +26,7 @@ export const pages = {
   },
   "/apply": {
     title: "Apply for Coaching",
-    description: "Apply for 1:1 coaching or contest prep with Carter Blaise. Seven quick steps, with no payment and no commitment.",
+    description: "Apply for coaching, a plan or a training session with Carter Blaise. Seven quick steps, with no payment and no commitment.",
   },
   "/privacy": {
     title: "Privacy",
@@ -77,8 +77,8 @@ const person = {
 };
 
 /**
- * Structured data. Only what the pages already say: no prices, results, ratings or
- * credentials until Carter confirms them.
+ * Structured data. Only what the pages already say: no results, ratings or credentials
+ * until Carter confirms them.
  */
 export const homeData = [
   { "@type": "WebSite", "@id": `${brand.url}/#website`, name: brand.name, url: canonical("/"), publisher: { "@id": business } },
@@ -88,11 +88,16 @@ export const homeData = [
     ...(brand.email && { email: brand.email }),
   },
 ];
+const serviceType = {
+  "all-in": "Online fitness and nutrition coaching", workout: "Workout programming",
+  meal: "Meal planning", session: "In-person personal training",
+};
 export const coachingData = offers.map((o) => ({
   "@type": "Service", "@id": `${canonical("/coaching")}#${o.id}`, name: o.name, description: o.pitch,
-  serviceType: o.id === "prep" ? "Bodybuilding contest prep coaching" : "Online fitness coaching",
-  url: canonical("/coaching"),
+  serviceType: serviceType[o.id], url: `${canonical("/coaching")}#${o.id}`,
+  ...(o.id === "session" && { areaServed: { "@type": "City", name: "Phoenix, Arizona" } }),
   provider: { "@type": "Organization", "@id": business, name: brand.name, url: canonical("/") },
+  offers: o.prices.map((p) => ({ "@type": "Offer", price: p.usd, priceCurrency: "USD", description: `${p.label} ${p.term}` })),
 }));
 export const aboutData = [
   {

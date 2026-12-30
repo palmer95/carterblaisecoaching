@@ -22,7 +22,7 @@ export default function Home() {
             <span>Built for the stage.</span> <span>Coached for you.</span>
           </h1>
           <div className="hero-foot">
-            <p>1:1 training and nutrition coaching from competitive bodybuilder {brand.coach}.</p>
+            <p>Coaching from competitive bodybuilder {brand.coach}, online or in person around Phoenix.</p>
             <div>
               <ApplyLink />
               <a className="quiet" href="#how">See how it works</a>
@@ -36,6 +36,7 @@ export default function Home() {
       <section className="night" id="how">
         <div className="wrap">
           <h2>Every step adds a plate.</h2>
+          <p className="lead">How All-Inclusive works, from your first message to your weekly check-in.</p>
           <Barbell />
         </div>
       </section>
@@ -70,7 +71,7 @@ export default function Home() {
 
       <section className="blue" id="offers">
         <div className="wrap">
-          <h2>Two ways to work with Carter.</h2>
+          <h2>Pick your plan.</h2>
           <Offers />
         </div>
       </section>

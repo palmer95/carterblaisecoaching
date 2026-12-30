@@ -1,19 +1,24 @@
 import Link from "next/link";
-import { about, brand, faq, isLive, offers, offersConfirmed, results, typicalResult } from "@/content/site";
+import { about, brand, faq, isLive, offers, results, typicalResult } from "@/content/site";
 import { ApplyLink, Draft, Letters } from "./ui";
 
 export function Offers() {
   return (
     <div className="offers">
       {offers.map((o) => (
-        <article key={o.id} className={`offer ${o.id}`}>
-          <h3>{o.name}</h3>
-          <p className="pitch">{o.pitch}</p>
-          <p className="price">{o.price ?? "Price coming soon"}</p>
-          {o.commitment ? <p>{o.commitment}</p> : <Draft>Carter to set the price and billing terms</Draft>}
+        <article key={o.id} id={o.id} className={`offer ${o.id}`}>
+          <div className="offer-top">
+            <h3>{o.name}</h3>
+            <p className="pitch">{o.pitch}</p>
+            <div className="prices">
+              {o.prices.map((p, i) => (
+                <p key={p.label}>{i > 0 && <span>or </span>}<b>{p.label}</b> <span>{p.term}</span></p>
+              ))}
+            </div>
+          </div>
           <ul>{o.includes.map((x) => <li key={x}>{x}</li>)}</ul>
-          {!offersConfirmed && <Draft>Carter to confirm what is included</Draft>}
-          <ApplyLink href={`/apply?offer=${o.id}`}>Apply for {o.id === "prep" ? "prep" : "coaching"}</ApplyLink>
+          {o.note && <p className="note">{o.note}</p>}
+          <ApplyLink href={`/apply?offer=${o.id}`}>{o.button}</ApplyLink>
         </article>
       ))}
     </div>

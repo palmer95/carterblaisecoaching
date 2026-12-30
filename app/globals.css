@@ -175,18 +175,29 @@ blockquote { margin: 0; font-weight: 650; font-size: 1.15rem; }
 .white h2 + .lead { margin-block: 26px 14px; }
 
 /* Offers */
-.offers { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 32px); margin-top: 48px; }
-.offer { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; padding: clamp(24px, 4vw, 52px); padding-bottom: clamp(60px, 6vw, 88px); background: #fff; color: var(--night); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 32px), 50% 100%, 0 calc(100% - 32px)); }
-.offer.prep { background: var(--teal); }
-.offer h3 { font-size: clamp(1.8rem, 3.6vw, 3rem); }
-.pitch { font-size: 1.15rem; }
-.price { font-size: 1.5rem; font-weight: 800; font-stretch: 112%; }
-.offer ul { display: grid; gap: 10px; margin-block: 6px; }
-.offer li { padding-left: 28px; position: relative; font-weight: 550; }
-.offer li::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 14px; height: 12px; background: var(--pink); clip-path: polygon(0 0, 100% 0, 50% 100%); }
-.prep li::before { background: var(--night); }
-.offer .btn { margin-top: auto; background: var(--night); color: #fff; }
+.offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: 48px; }
+.offer { scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; padding: clamp(24px, 2.6vw, 38px); padding-bottom: clamp(56px, 5vw, 72px); background: #fff; color: var(--night); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), 50% 100%, 0 calc(100% - 24px)); }
+.offer h3 { font-size: clamp(1.6rem, 2.3vw, 2.1rem); }
+.offer-top { display: grid; gap: 14px; }
+.pitch { font-size: 1.1rem; line-height: 1.45; }
+.prices { display: grid; gap: 4px; }
+.prices p { font-weight: 650; line-height: 1.15; }
+.prices b { font-size: 2.6rem; font-weight: 900; font-stretch: 125%; letter-spacing: -0.03em; }
+.offer ul { display: grid; gap: 10px; }
+.offer li { padding-left: 28px; position: relative; font-weight: 550; line-height: 1.4; }
+.offer li::before { content: ""; position: absolute; left: 0; top: 0.36em; width: 14px; height: 12px; background: var(--pink); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.note { font-size: 0.95rem; line-height: 1.45; }
+.offer .btn { max-width: 100%; margin-top: auto; background: var(--night); color: #fff; }
+.btn svg { flex: none; }
 .offer .btn:hover { background: var(--pink); color: var(--night); }
+.offer.all-in { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px clamp(32px, 6vw, 96px); padding: clamp(28px, 4.4vw, 60px); padding-bottom: clamp(68px, 7vw, 100px); background: var(--teal); }
+.all-in h3 { font-size: clamp(2.1rem, 4.4vw, 3.8rem); }
+.all-in .pitch { font-size: 1.25rem; }
+.all-in .prices b { font-size: clamp(2.6rem, 4.6vw, 4rem); }
+.all-in .prices p + p b { font-size: clamp(1.8rem, 2.8vw, 2.4rem); }
+.all-in ul { grid-column: 2; grid-row: 1 / 3; align-content: center; font-size: 1.1rem; gap: 14px; }
+.all-in li::before { background: var(--night); }
+.all-in .btn { margin: 0; justify-self: start; }
 
 /* Instagram, questions, last call */
 .insta .wrap { display: grid; justify-items: center; text-align: center; gap: 14px; }
@@ -216,6 +227,7 @@ blockquote { margin: 0; font-weight: 650; font-size: 1.15rem; }
 .page-head { background: var(--night); color: #fff; }
 main > .page-head { padding-block: clamp(56px, 8vw, 120px) clamp(72px, 10vw, 150px); }
 .page-head h1 { font-size: clamp(2.6rem, 8.4vw, 7.6rem); font-weight: 900; line-height: 0.95; }
+.night h2 + .lead { margin-top: 20px; }
 .page-head .lead { margin-top: 26px; }
 .prose { max-width: 44em; display: grid; gap: 18px; }
 .prose h2 { font-size: 1.6rem; margin-top: 22px; }
@@ -254,8 +266,12 @@ main > .page-head { padding-block: clamp(56px, 8vw, 120px) clamp(72px, 10vw, 150
 .links li:nth-child(1) a { background: var(--pink); }
 .links li:nth-child(2) a { background: var(--teal); }
 
+@media (max-width: 1080px) { .offers { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 360px) { .offer .btn { padding-inline: 20px; gap: 8px; font-size: 0.9rem; } }
 @media (max-width: 860px) {
-  .split, .load, .offers, .faq-wrap { grid-template-columns: minmax(0, 1fr); }
+  .offer.all-in { grid-template-columns: minmax(0, 1fr); }
+  .all-in ul { grid-column: 1; grid-row: auto; }
+  .split, .load, .faq-wrap { grid-template-columns: minmax(0, 1fr); }
   .top { height: 64px; gap: 12px; }
   .top .btn { display: none; }
   .reps { bottom: 12px; padding: 6px 13px; font-size: 0.875rem; }
