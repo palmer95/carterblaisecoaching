@@ -56,7 +56,7 @@ Both fonts are free for commercial use and are hosted with the site.
 - Light and dark sections alternate to give the page rhythm
 - The back double-bicep silhouette appears as a large cropped shape, not only as a logo
 
-**As built:** Carter's figure stands in front of Miami arches, with the headline as his base, like the logo. Tap him and he flexes. Sections end in a shallow V, taken from the taper of his back. A barbell gains plates as you scroll.
+**As built:** Carter's figure stands in front of Miami arches, with the headline as his base, like the logo. Tap him and he flexes. Sections end in a shallow V, taken from the taper of his back.
 
 **Original idea, for when photo rights are cleared:** the silhouette fills the first screen, then opens up as you scroll to reveal the stage photo inside it. On phones it is a short, simple version. If it slows the page down, it goes.
 

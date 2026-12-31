@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Barbell } from "@/components/barbell";
 import { HeroStage } from "@/components/hero";
 import { JsonLd } from "@/components/json-ld";
 import { Included } from "@/components/included";
@@ -25,21 +24,13 @@ export default function Home() {
             <p>Coaching from competitive bodybuilder {brand.coach}, online or in person around Phoenix.</p>
             <div>
               <ApplyLink />
-              <a className="quiet" href="#how">See how it works</a>
+              <a className="quiet" href="#offers">See plans and prices</a>
             </div>
           </div>
         </div>
       </section>
 
       <Included />
-
-      <section className="night" id="how">
-        <div className="wrap">
-          <h2>Every step adds a plate.</h2>
-          <p className="lead">How All-Inclusive works, from your first message to your weekly check-in.</p>
-          <Barbell />
-        </div>
-      </section>
 
       <section className="teal">
         <div className="wrap">

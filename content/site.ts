@@ -17,7 +17,7 @@ export const brand = {
 };
 
 export type Offer = {
-  id: "all-in" | "workout" | "meal" | "session";
+  id: "all-in" | "workout" | "meal" | "session" | "consult";
   name: string;
   pitch: string;
   /** Every way to pay. The first one is the headline price. */
@@ -28,7 +28,7 @@ export type Offer = {
   button: string;
 };
 
-/** Packages and prices from Carter, 29 December 2026. The first one is featured. */
+/** Packages and prices from Carter, 29 December 2026 (consultation added 30 December). The first one is featured. */
 export const offers: Offer[] = [
   {
     id: "all-in",
@@ -48,6 +48,7 @@ export const offers: Offer[] = [
       "Cooking and meal prep help, including macro-friendly treats",
       "1 free in-person training session if you are local in Arizona",
     ],
+    note: "Natural or enhanced, no judgment. Your doctor handles the medical side, and Carter builds your training and food around it.",
     button: "Apply for All-Inclusive",
   },
   {
@@ -81,7 +82,21 @@ export const offers: Offer[] = [
     note: "Farther out, you cover Carter's travel. At gyms other than EōS, Absolute Recomp and Crunch Fitness, you also cover his entry fee if there is one.",
     button: "Request a session",
   },
+  {
+    id: "consult",
+    name: "1:1 Consultation",
+    pitch: "Bring any health and fitness questions. Get answers from Carter, face to face.",
+    prices: [{ usd: 50, label: "$50", term: "for 30 minutes" }],
+    includes: ["A private video call on Google Meet", "Just you and Carter", "Any questions about health and fitness"],
+    button: "Request a consultation",
+  },
 ];
+
+/**
+ * Photos of meals Carter really eats, never stock. Put the files in public/meals.
+ * The first one shows large. Up to three are shown.
+ */
+export const meals: { src: string; alt: string }[] = [];
 
 export const about = {
   /** Written by Carter, or written with Carter. One string per paragraph. */
@@ -145,6 +160,7 @@ const list: [boolean, string][] = [
   [about.story === null, "Carter's story"],
   [about.shows.length === 0, "Competition record"],
   [about.certifications === null, "Certifications (use an empty list if none)"],
+  [meals.length === 0, "Photos of meals Carter actually eats"],
   [about.portrait === null, "Portrait photo with usage rights"],
   [results.length > 0 && typicalResult === null, "Typical client result, to show beside case studies"],
   ...faq.map((f): [boolean, string] => [f.a === null, `FAQ answer: ${f.q}`]),

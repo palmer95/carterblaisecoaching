@@ -14,7 +14,7 @@ export const pages = {
   },
   "/coaching": {
     title: "Coaching Packages and Prices",
-    description: "All-Inclusive coaching, workout programs, meal plans and in-person training around Phoenix with Carter Blaise. See what is included and what it costs.",
+    description: "Coaching, workout programs, meal plans, in-person training around Phoenix and 1:1 video consultations with Carter Blaise. See what is included and the prices.",
   },
   "/results": {
     title: "Client Results",
@@ -91,6 +91,7 @@ export const homeData = [
 const serviceType = {
   "all-in": "Online fitness and nutrition coaching", workout: "Workout programming",
   meal: "Meal planning", session: "In-person personal training",
+  consult: "Online fitness consultation",
 };
 export const coachingData = offers.map((o) => ({
   "@type": "Service", "@id": `${canonical("/coaching")}#${o.id}`, name: o.name, description: o.pitch,

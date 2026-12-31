@@ -35,7 +35,7 @@ Supporting line: "1:1 training and nutrition coaching from a competitive bodybui
 
 ## Offers
 
-Set by Carter on 29 December 2026: All-Inclusive, Workout Program Only, Meal Plan Only and In-Person Training Session. Prices and details live in `content/site.ts`.
+Set by Carter on 29 December 2026: All-Inclusive, Workout Program Only, Meal Plan Only, In-Person Training Session. A 30-minute 1:1 Consultation on Google Meet was added on 30 December. Prices and details live in `content/site.ts`.
 
 Every package goes through the application for now. The one-time plans could move to instant checkout once Stripe is connected.
 

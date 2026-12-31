@@ -1,3 +1,6 @@
+import { meals } from "@/content/site";
+import { Draft } from "./ui";
+
 const log = [["Incline press", "4 sets", 100], ["Chest-supported row", "4 sets", 100], ["Lateral raise", "3 sets", 66], ["Cable curl", "3 sets", 0]] as const;
 
 function Train() {
@@ -15,22 +18,16 @@ function Train() {
   );
 }
 function Eat() {
-  const ring = (r: number, share: number, c: string) => (
-    <circle cx="150" cy="150" r={r} fill="none" stroke={c} strokeWidth="26" strokeLinecap="round" pathLength={100} strokeDasharray={`${share} 100`} transform="rotate(-90 150 150)" />
-  );
+  if (meals.length === 0)
+    return (
+      <div className="meals empty">
+        <div /><div /><div />
+        <Draft>Photos of Carter&apos;s own meals go here</Draft>
+      </div>
+    );
   return (
-    <div className="card-ui rings" aria-hidden="true">
-      <svg viewBox="0 0 300 300">
-        {[130, 96, 62].map((r) => <circle key={r} cx="150" cy="150" r={r} fill="none" stroke="#e8eaf6" strokeWidth="26" />)}
-        {ring(130, 82, "var(--pink)")}
-        {ring(96, 64, "var(--teal)")}
-        {ring(62, 48, "var(--blue)")}
-      </svg>
-      <ul>
-        <li style={{ "--c": "var(--pink)" } as React.CSSProperties}>Protein</li>
-        <li style={{ "--c": "var(--teal)" } as React.CSSProperties}>Carbs</li>
-        <li style={{ "--c": "var(--blue)" } as React.CSSProperties}>Fat</li>
-      </ul>
+    <div className="meals">
+      {meals.slice(0, 3).map((m) => <img key={m.src} src={m.src} alt={m.alt} loading="lazy" />)}
     </div>
   );
 }

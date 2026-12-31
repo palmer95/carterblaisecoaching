@@ -91,7 +91,8 @@ main > section:not(.hero) { padding-block: clamp(80px, 11vw, 168px); }
 .night { background: var(--night); color: #fff; }
 main > .night, main > .teal, main > .pink, main > .blue, main > .white { position: relative; --v: clamp(18px, 3.4vw, 54px); clip-path: polygon(0 0, 50% var(--v), 100% 0, 100% calc(100% - var(--v) + 1px), 50% 100%, 0 calc(100% - var(--v) + 1px)); margin-bottom: calc(var(--v, 0px) * -1); }
 
-/* Included deck */
+/* Included deck. The next band's V cuts into the last slab, not the page behind it. */
+.deck { margin-bottom: calc(clamp(18px, 3.4vw, 54px) * -1); }
 .slab { position: sticky; top: 72px; min-height: calc(100svh - 72px); display: grid; align-items: center; padding-block: 56px 72px; }
 .slab .wrap { width: 100%; }
 .slab h2 { font-size: clamp(2.2rem, 5.6vw, 5rem); margin-bottom: 24px; }
@@ -101,10 +102,14 @@ main > .night, main > .teal, main > .pink, main > .blue, main > .white { positio
 .set { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; padding-block: 12px; font-weight: 600; }
 .set i { grid-column: 1 / -1; height: 10px; background: #e8eaf6; }
 .set b { display: block; height: 100%; background: var(--pink); }
-.rings { display: grid; gap: 20px; }
-.rings svg { width: min(100%, 270px); margin-inline: auto; }
-.rings ul { display: flex; justify-content: center; gap: 22px; font-weight: 650; }
-.rings li::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; background: var(--c); }
+/* Sized by height too: a stuck slab taller than the screen would hide its own bottom. */
+.meals { position: relative; width: min(100%, 520px, (100svh - 210px) * 0.85); justify-self: center; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.meals > :is(img, div) { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.meals > :first-child, .meals > img:nth-child(2):last-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+.meals.empty > div { background: var(--night); }
+.meals.empty > div:nth-child(2) { background: var(--pink); }
+.meals.empty > div:nth-child(3) { background: #fff; }
+.meals .draft { position: absolute; top: 18px; left: 18px; max-width: calc(100% - 36px); background: #fff; }
 .rate { display: flex; justify-content: space-between; align-items: center; padding-block: 11px; font-weight: 650; }
 .rate div { display: flex; gap: 7px; }
 .rate i { width: clamp(22px, 5vw, 34px); height: 26px; background: #e8eaf6; clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%); }
@@ -119,22 +124,6 @@ main > .night, main > .teal, main > .pink, main > .blue, main > .white { positio
   .typing i:nth-child(3) { animation-delay: 0.3s; }
   @keyframes dot { 30% { transform: translateY(-6px); } 60% { transform: none; } }
 }
-
-/* Barbell */
-.load { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 6vw, 96px); margin-top: 40px; }
-.rack { position: sticky; top: 120px; align-self: start; }
-.pounds { font-size: clamp(5rem, 15vw, 13rem); font-weight: 900; font-stretch: 125%; line-height: 0.95; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
-.pounds small { font-size: 0.22em; letter-spacing: 0; margin-left: 0.3em; color: var(--teal); }
-.rack svg { width: 100%; margin-top: 12px; overflow: visible; }
-.plate { transition: transform 0.6s var(--ease), opacity 0.25s; }
-.steps li { min-height: 44svh; padding-top: 28px; border-top: 4px solid #3b4288; transition: border-color 0.4s; }
-.steps li:last-child { min-height: 30svh; }
-.steps .on { border-color: var(--teal); }
-.steps .on:nth-child(1) { border-color: var(--pink); }
-.steps .on:nth-child(3) { border-color: var(--sky); }
-.steps .on:nth-child(4) { border-color: #fff; }
-.steps h3 { font-size: clamp(1.7rem, 3vw, 2.6rem); margin-bottom: 14px; }
-.steps p { font-size: 1.15rem; max-width: 25em; }
 
 /* Week builder */
 .picks { display: flex; flex-wrap: wrap; gap: 24px 56px; margin-top: 40px; }
@@ -175,7 +164,7 @@ blockquote { margin: 0; font-weight: 650; font-size: 1.15rem; }
 .white h2 + .lead { margin-block: 26px 14px; }
 
 /* Offers */
-.offers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: 48px; }
+.offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: 48px; }
 .offer { scroll-margin-top: 96px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; padding: clamp(24px, 2.6vw, 38px); padding-bottom: clamp(56px, 5vw, 72px); background: #fff; color: var(--night); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), 50% 100%, 0 calc(100% - 24px)); }
 .offer h3 { font-size: clamp(1.6rem, 2.3vw, 2.1rem); }
 .offer-top { display: grid; gap: 14px; }
@@ -186,7 +175,7 @@ blockquote { margin: 0; font-weight: 650; font-size: 1.15rem; }
 .offer ul { display: grid; gap: 10px; }
 .offer li { padding-left: 28px; position: relative; font-weight: 550; line-height: 1.4; }
 .offer li::before { content: ""; position: absolute; left: 0; top: 0.36em; width: 14px; height: 12px; background: var(--pink); clip-path: polygon(0 0, 100% 0, 50% 100%); }
-.note { font-size: 0.95rem; line-height: 1.45; }
+.note { font-size: 0.95rem; line-height: 1.45; text-wrap: pretty; }
 .offer .btn { max-width: 100%; margin-top: auto; background: var(--night); color: #fff; }
 .btn svg { flex: none; }
 .offer .btn:hover { background: var(--pink); color: var(--night); }
@@ -195,8 +184,9 @@ blockquote { margin: 0; font-weight: 650; font-size: 1.15rem; }
 .all-in .pitch { font-size: 1.25rem; }
 .all-in .prices b { font-size: clamp(2.6rem, 4.6vw, 4rem); }
 .all-in .prices p + p b { font-size: clamp(1.8rem, 2.8vw, 2.4rem); }
-.all-in ul { grid-column: 2; grid-row: 1 / 3; align-content: center; font-size: 1.1rem; gap: 14px; }
+.all-in ul { grid-column: 2; grid-row: 1 / 4; align-content: center; font-size: 1.1rem; gap: 14px; }
 .all-in li::before { background: var(--night); }
+.all-in .note { font-size: 1.05rem; max-width: 30em; }
 .all-in .btn { margin: 0; justify-self: start; }
 
 /* Instagram, questions, last call */
@@ -271,7 +261,7 @@ main > .page-head { padding-block: clamp(56px, 8vw, 120px) clamp(72px, 10vw, 150
 @media (max-width: 860px) {
   .offer.all-in { grid-template-columns: minmax(0, 1fr); }
   .all-in ul { grid-column: 1; grid-row: auto; }
-  .split, .load, .faq-wrap { grid-template-columns: minmax(0, 1fr); }
+  .split, .faq-wrap { grid-template-columns: minmax(0, 1fr); }
   .top { height: 64px; gap: 12px; }
   .top .btn { display: none; }
   .reps { bottom: 12px; padding: 6px 13px; font-size: 0.875rem; }
@@ -288,14 +278,9 @@ main > .page-head { padding-block: clamp(56px, 8vw, 120px) clamp(72px, 10vw, 150
   .slab { top: 64px; min-height: calc(100svh - 64px); padding-block: 40px 100px; }
   .slab .split { gap: 28px; }
   .slab h2 { margin-bottom: 14px; }
-  .rings svg { width: 190px; }
+  .meals { width: min(100%, 300px, (100svh - 404px) * 0.85); }
   .card-ui { padding: 20px 20px 44px; }
   .set { padding-block: 8px; }
-  .rack { top: 64px; z-index: 2; background: var(--night); padding-block: 14px 20px; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
-  .rack svg { margin-top: 4px; }
-  .pounds { font-size: 4.2rem; }
-  .steps li { min-height: 34svh; }
-  .steps li:last-child { min-height: 0; }
   .bars { height: 340px; }
   .bars p { font-size: 0.8125rem; writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; align-self: center; padding: 8px 0 0; }
   .bars span { display: inline; }
@@ -305,6 +290,6 @@ main > .page-head { padding-block: clamp(56px, 8vw, 120px) clamp(72px, 10vw, 150
   .foot { padding-bottom: 96px; }
 }
 /* Stacked slabs need room. On short screens they scroll normally. */
-@media (max-height: 640px) { .slab { position: static; } }
+@media (max-height: 640px) { .slab { position: static; } .meals { width: min(100%, 300px); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } .slab { position: static; } }
 .ask-text { display: grid; justify-items: start; gap: 20px; }

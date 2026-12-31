@@ -53,6 +53,7 @@ Ready to paste into a message. Notes in italics are for us.
 ## Files to send
 
 - [ ] Original, full-size photos
+- [ ] 3 photos of meals you actually eat, with what is in each one
 - [ ] Original video files, not downloads from Instagram
 - [ ] Client before and after photos, with permission
 - [ ] Screenshots of your coaching app
